@@ -1,0 +1,36 @@
+.maskWrap {
+  display: block;
+  overflow: hidden;
+  /* Give italic glyphs and descenders a little breathing room */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.maskInner {
+  display: block;
+  will-change: transform;
+}
+
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.06em 0.12em;
+  margin: 0 -0.06em -0.12em;
+}
+
+.wordInline {
+  display: inline-block;
+}
+
+.word {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maskInner,
+  .word {
+    will-change: auto;
+  }
+}
