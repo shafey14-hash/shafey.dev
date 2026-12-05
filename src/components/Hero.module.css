@@ -1,6 +1,7 @@
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -52,6 +53,41 @@
   justify-content: space-between;
   gap: 40px;
   min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Parallax layer that wraps the content */
+.contentWrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+/* Fades the hero into the next section for a continuous scroll feel */
+.scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 220px;
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0) 0%, var(--bg-primary) 92%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Masked headline words */
+.wmask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.06em 0.16em;
+  margin: 0 -0.06em -0.16em;
+}
+
+.w {
+  display: inline-block;
+  will-change: transform;
 }
 
 @media (max-width: 768px) {
