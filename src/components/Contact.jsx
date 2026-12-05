@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { PERSONAL } from '../config'
 import { submitForm, buildMailtoUrl } from '../utils/submitForm'
+import { Reveal } from './ui/Reveal'
 import styles from './Contact.module.css'
 
 const INITIAL_FORM = {
@@ -22,6 +23,9 @@ const INITIAL_FORM = {
   budget: '',
   description: '',
 }
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const hasWhatsapp = /^\+?\d{10,15}$/.test(PERSONAL.whatsappNumber)
 
 export default function Contact() {
   const ref = useRef()
@@ -58,6 +62,11 @@ export default function Contact() {
     if (!form.name.trim() || !form.email.trim() || !form.description.trim()) {
       setStatus('error')
       setErrorMsg('Please fill in your name, email address, and project description.')
+      return
+    }
+    if (!EMAIL_RE.test(form.email.trim())) {
+      setStatus('error')
+      setErrorMsg('Please enter a valid email address.')
       return
     }
 
@@ -106,27 +115,31 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
           >
             <div className="section-label">Contact</div>
-            <h2 className={styles.heading}>
-              Have an Idea? Let&rsquo;s Build Something{' '}
-              <em className={styles.italic}>Great.</em>
-            </h2>
+            <Reveal variant="mask" delay={0.04}>
+              <h2 className={styles.heading}>
+                Have an Idea? Let&rsquo;s Build Something{' '}
+                <em className={styles.italic}>Great.</em>
+              </h2>
+            </Reveal>
             <p className={styles.desc}>
               Tell me about your project, timeline, or business goals. Reach out directly via
-              WhatsApp, email, or the project inquiry form.
+              email or the project inquiry form.
             </p>
 
             {/* Primary Direct CTAs */}
             <div className={styles.directCtas}>
-              <a
-                href={PERSONAL.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.whatsappBtn}
-              >
-                <MessageCircle size={15} />
-                WhatsApp Chat
-                <ArrowUpRight size={14} />
-              </a>
+              {hasWhatsapp && (
+                <a
+                  href={PERSONAL.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.whatsappBtn}
+                >
+                  <MessageCircle size={15} />
+                  WhatsApp Chat
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
 
               <a href={`mailto:${PERSONAL.email}`} className={styles.emailBtn}>
                 <Mail size={15} />

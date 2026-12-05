@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CheckCircle2, AlertTriangle, ArrowUpRight, Mail } from 'lucide-react'
 import { submitForm, buildMailtoUrl } from '../utils/submitForm'
+import { Reveal } from './ui/Reveal'
 import styles from './WebsiteAudit.module.css'
 
 const AUDIT_POINTS = [
@@ -18,6 +19,8 @@ const INITIAL_FORM = {
   improvementGoal: '',
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
 export default function WebsiteAudit() {
   const [form, setForm] = useState(INITIAL_FORM)
   const [status, setStatus] = useState('idle') // idle | submitting | success | error
@@ -33,6 +36,11 @@ export default function WebsiteAudit() {
     if (!form.fullName.trim() || !form.email.trim() || !form.websiteUrl.trim()) {
       setStatus('error')
       setErrorMsg('Please fill in your name, email address, and website URL.')
+      return
+    }
+    if (!EMAIL_RE.test(form.email.trim())) {
+      setStatus('error')
+      setErrorMsg('Please enter a valid email address.')
       return
     }
 
@@ -75,7 +83,9 @@ export default function WebsiteAudit() {
         <div className={styles.box}>
           <div className={styles.left}>
             <div className="section-label">Free Offer</div>
-            <h2 className={styles.heading}>Get a Free Website Audit</h2>
+            <Reveal variant="mask" delay={0.04}>
+              <h2 className={styles.heading}>Get a Free Website Audit</h2>
+            </Reveal>
             <p className={styles.desc}>
               Already have a website? I&rsquo;ll review its design, user experience, mobile
               responsiveness, performance, and conversion opportunities — and share practical
