@@ -312,13 +312,22 @@ function ProjectDetails({ project }) {
 function ProjectSlide({ project, index, pos, active }) {
   const distance = useTransform(pos, (p) => p - index)
 
-  // Layered stack: incoming rises from below, outgoing lifts away above.
-  const y = useTransform(distance, [-1, 0, 1], ['72vh', '0vh', '-38vh'])
-  const scale = useTransform(distance, [-1, 0, 1], [0.94, 1, 0.9])
-  const opacity = useTransform(distance, [-1, -0.7, 0, 0.7, 1], [0, 1, 1, 1, 0])
-  const zIndex = useTransform(distance, (d) => Math.round(100 - Math.abs(d) * 10))
-  const visualY = useTransform(distance, [-1, 0, 1], ['7%', '0%', '-5%'])
-  const infoY = useTransform(distance, [-1, 0, 1], ['-5%', '0%', '4%'])
+  // Fade-through hand-off rather than a cross-dissolve: the outgoing card
+  // finishes fading as the incoming one starts, so two dense text cards never
+  // read on top of each other. A hair of overlap keeps the swap from blinking.
+  const opacity = useTransform(distance, (d) => {
+    const t = d >= 0 ? (0.5 - d) / 0.16 : (d + 0.52) / 0.16
+    return Math.min(1, Math.max(0, t))
+  })
+  const y = useTransform(distance, [-1, 0, 1], ['2.6vh', '0vh', '-2.2vh'])
+  const scale = useTransform(
+    distance,
+    [-0.64, -0.36, 0, 0.36, 0.64],
+    [0.955, 0.982, 1, 0.982, 0.955]
+  )
+  const zIndex = useTransform(distance, (d) => Math.round(20 - d * 10))
+  const visualY = useTransform(distance, [-1, 0, 1], ['2.2%', '0%', '-1.8%'])
+  const infoY = useTransform(distance, [-1, 0, 1], ['-1.4%', '0%', '1.2%'])
 
   return (
     <div
@@ -334,7 +343,7 @@ function ProjectSlide({ project, index, pos, active }) {
         </motion.div>
 
         <motion.div className={styles.visual} style={{ y: visualY }}>
-          <div className={styles.visualFrame}>
+          <div className={styles.visualFrame} aria-hidden="true">
             <div className={styles.visualInner}>
               <ProjectVisual project={project} />
             </div>
@@ -357,6 +366,14 @@ function ProjectsPinned() {
   const pos = useTransform(scrollYProgress, [0, 1], [0, PROJECTS.length - 1])
   const hintOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0])
 
+  // Section entrance: header rises in as the pinned stage scrolls into view.
+  const { scrollYProgress: arrival } = useScroll({
+    target: pinWrap,
+    offset: ['start end', 'start start'],
+  })
+  const headerY = useTransform(arrival, [0.55, 0.8], [24, 0])
+  const headerOpacity = useTransform(arrival, [0.55, 0.8], [0, 1])
+
   useMotionValueEvent(pos, 'change', (v) => {
     const idx = Math.round(v)
     setActive((prev) => (prev === idx ? prev : idx))
@@ -374,21 +391,24 @@ function ProjectsPinned() {
       >
         <div className={styles.stage}>
           <div className={styles.stageInner}>
-            <div className={styles.headerRow}>
-              <div>
-                <div className="section-label">Featured Projects</div>
+            <motion.div
+              className={styles.headerRow}
+              style={{ y: headerY, opacity: headerOpacity }}
+            >
+              <div className={styles.headerMain}>
+                <div className={`section-label ${styles.headingLabel}`}>Featured Projects</div>
                 <h2 className={`section-title ${styles.heading}`}>Selected Works.</h2>
               </div>
               <div className={styles.headerMeta}>
                 <div className={styles.counter} aria-hidden="true">
-                  {activeLabel}
+                  <span className={styles.counterActive}>{activeLabel}</span>
                   <span className={styles.counterTotal}>/ {total}</span>
                 </div>
                 <p className={styles.subtitle}>
                   Scroll to move through the work — each project steps into focus.
                 </p>
               </div>
-            </div>
+            </motion.div>
 
             <div className={styles.viewport}>
               {PROJECTS.map((project, i) => (
@@ -400,7 +420,9 @@ function ProjectsPinned() {
                   active={i === active}
                 />
               ))}
+            </div>
 
+            <div className={styles.stageFoot}>
               <div className={styles.rail} aria-hidden="true">
                 {PROJECTS.map((p, i) => (
                   <div
@@ -460,7 +482,7 @@ function ProjectsStatic() {
               <div className={styles.listInfo}>
                 <ProjectDetails project={project} />
               </div>
-              <div className={styles.listVisual}>
+              <div className={styles.listVisual} aria-hidden="true">
                 <ProjectVisual project={project} />
               </div>
             </Reveal>
