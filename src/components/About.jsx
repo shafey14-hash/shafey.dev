@@ -1,6 +1,7 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { PERSONAL } from '../config'
+import { Reveal } from './ui/Reveal'
 import styles from './About.module.css'
 
 const details = [
@@ -17,6 +18,14 @@ const details = [
 export default function About() {
   const ref = useRef()
   const inView = useInView(ref, { once: true, margin: '-80px' })
+  const reduce = useReducedMotion()
+
+  // Layered depth: the oversized index drifts against the scroll.
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  })
+  const accentY = useTransform(scrollYProgress, [0, 1], [60, -60])
 
   return (
     <section id="about" className={`section ${styles.about}`} ref={ref}>
@@ -24,14 +33,20 @@ export default function About() {
         <div className={styles.topRow}>
           <div>
             <div className="section-label">About</div>
-            <h2 className={`section-title ${styles.heading}`}>
-              Practical Engineering,{' '}
-              <em className={styles.italic}>Built for Business.</em>
-            </h2>
+            <Reveal variant="mask" delay={0.04}>
+              <h2 className={`section-title ${styles.heading}`}>
+                Practical Engineering,{' '}
+                <em className={styles.italic}>Built for Business.</em>
+              </h2>
+            </Reveal>
           </div>
-          <div className={styles.largeAccent} aria-hidden="true">
+          <motion.div
+            className={styles.largeAccent}
+            aria-hidden="true"
+            style={reduce ? undefined : { y: accentY }}
+          >
             01
-          </div>
+          </motion.div>
         </div>
 
         <div className={styles.divider} />

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { PROCESS_STEPS } from '../config'
+import { Reveal } from './ui/Reveal'
 import styles from './Process.module.css'
 
 export default function Process() {
@@ -13,12 +14,16 @@ export default function Process() {
         <div className={styles.header}>
           <div>
             <div className="section-label">How I Work</div>
-            <h2 className="section-title">A Clear, Structured Process.</h2>
+            <Reveal variant="mask" delay={0.04}>
+              <h2 className="section-title">A Clear, Structured Process.</h2>
+            </Reveal>
           </div>
-          <p className={styles.headerDesc}>
-            From initial discovery to launch, every project follows a transparent workflow
-            focused on clarity and reliable delivery.
-          </p>
+          <Reveal delay={0.12} className={styles.headerDesc}>
+            <p>
+              From initial discovery to launch, every project follows a transparent workflow
+              focused on clarity and reliable delivery.
+            </p>
+          </Reveal>
         </div>
 
         <div className={styles.timeline}>

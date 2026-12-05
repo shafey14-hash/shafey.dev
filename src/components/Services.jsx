@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Globe, ShoppingCart, Layers, Bot, Building2, ArrowUpRight } from 'lucide-react'
 import { SERVICES } from '../config'
+import { Reveal } from './ui/Reveal'
 import styles from './Services.module.css'
 
 const iconMap = {
@@ -26,12 +27,16 @@ export default function Services() {
         <div className={styles.header}>
           <div>
             <div className="section-label">Services</div>
-            <h2 className="section-title">Solutions Built for Growth.</h2>
+            <Reveal variant="mask" delay={0.04}>
+              <h2 className="section-title">Solutions Built for Growth.</h2>
+            </Reveal>
           </div>
-          <p className={styles.headerDesc}>
-            Practical digital products designed to solve operational bottlenecks,
-            attract customers, and scale with your business.
-          </p>
+          <Reveal delay={0.12} className={styles.headerDesc}>
+            <p>
+              Practical digital products designed to solve operational bottlenecks,
+              attract customers, and scale with your business.
+            </p>
+          </Reveal>
         </div>
 
         <div className={styles.serviceGrid}>

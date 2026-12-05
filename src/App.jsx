@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
-import Lenis from 'lenis'
+import { useCallback, useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
+import Intro from './components/Intro'
 import Hero from './components/Hero'
 import About from './components/About'
 import Services from './components/Services'
@@ -12,36 +13,21 @@ import WebsiteAudit from './components/WebsiteAudit'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import NotFound from './components/NotFound'
+import { ScrollProgress, BackToTop } from './components/ScrollUI'
 
 export default function App() {
-  const lenisRef = useRef(null)
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/'
   const isHome = pathname === '/' || pathname === '/index.html'
+  const [introDone, setIntroDone] = useState(false)
 
+  const handleIntroComplete = useCallback(() => setIntroDone(true), [])
+
+  // Safety net: never let the intro keep the page locked, even if an
+  // animation callback is interrupted (e.g. tab backgrounded, rerender).
   useEffect(() => {
     if (!isHome) return
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    })
-    lenisRef.current = lenis
-
-    let rafId
-    function raf(time) {
-      lenis.raf(time)
-      rafId = requestAnimationFrame(raf)
-    }
-    rafId = requestAnimationFrame(raf)
-
-    return () => {
-      cancelAnimationFrame(rafId)
-      lenis.destroy()
-    }
+    const t = setTimeout(() => setIntroDone(true), 6000)
+    return () => clearTimeout(t)
   }, [isHome])
 
   if (!isHome) {
@@ -49,10 +35,16 @@ export default function App() {
   }
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      {!introDone && <Intro onComplete={handleIntroComplete} />}
+
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <ScrollProgress />
       <Navbar />
-      <main>
-        <Hero />
+      <main id="main">
+        <Hero introDone={introDone} />
         <About />
         <Services />
         <Projects />
@@ -63,6 +55,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-    </>
+      <BackToTop />
+    </MotionConfig>
   )
 }
