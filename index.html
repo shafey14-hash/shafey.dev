@@ -3,19 +3,81 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark" />
     <meta name="description" content="Shafey Ali — Full-Stack Developer & AI Solutions Builder. I build modern websites, powerful full-stack applications, and AI-powered solutions for businesses, startups, and entrepreneurs." />
     <meta name="keywords" content="Shafey Ali, Full-Stack Developer, AI Solutions Builder, React Developer, Next.js, Web Development, E-Commerce Development, Business Websites" />
     <meta name="author" content="Shafey Ali" />
     <link rel="canonical" href="https://shafeydev.vercel.app/" />
+
+    <!-- Open Graph -->
     <meta property="og:title" content="Shafey Ali — Full-Stack Developer & AI Solutions Builder" />
     <meta property="og:description" content="Turning ideas into powerful digital products. High-performance websites, full-stack applications, and AI-powered solutions." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://shafeydev.vercel.app/" />
+    <meta property="og:site_name" content="Shafey Ali" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Shafey Ali — Full-Stack Developer & AI Solutions Builder" />
     <meta name="twitter:description" content="Turning ideas into powerful digital products. High-performance websites, full-stack applications, and AI-powered solutions." />
+
+    <!-- Fonts: preconnect + non-blocking, replaces render-blocking CSS @import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@300;400&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@300;400&display=swap"
+      />
+    </noscript>
+
     <title>Shafey Ali — Full-Stack Developer &amp; AI Solutions Builder</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shafey Ali",
+        "jobTitle": "Full-Stack Developer & AI Solutions Builder",
+        "description": "Full-stack developer and AI solutions builder creating modern websites, web applications, and AI-powered products for businesses and startups.",
+        "url": "https://shafeydev.vercel.app/",
+        "email": "mailto:shafey8124@gmail.com",
+        "sameAs": [
+          "https://github.com/shafey14-hash",
+          "https://www.linkedin.com/in/shafey-ali-87218b2bb"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Arid Agriculture University Rawalpindi, Gujrat Campus (GIMS)"
+        },
+        "knowsAbout": [
+          "Web Development",
+          "Full-Stack Development",
+          "E-Commerce Development",
+          "Artificial Intelligence",
+          "React",
+          "Next.js",
+          "Node.js"
+        ]
+      }
+    </script>
+
+    <!-- Paint the shell black immediately to prevent any flash before React mounts -->
+    <style>
+      html,
+      body {
+        background-color: #0a0a0a;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
