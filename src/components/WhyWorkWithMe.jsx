@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Check } from 'lucide-react'
 import { WHY_WORK_WITH_ME } from '../config'
+import { Reveal } from './ui/Reveal'
 import styles from './WhyWorkWithMe.module.css'
 
 export default function WhyWorkWithMe() {
@@ -14,14 +15,18 @@ export default function WhyWorkWithMe() {
         <div className={styles.layout}>
           <div className={styles.left}>
             <div className="section-label">Why Work With Me</div>
-            <h2 className="section-title">
-              Built for Function,{' '}
-              <em className={styles.italic}>Not Just Aesthetics.</em>
-            </h2>
-            <p className={styles.lead}>
-              Businesses don&rsquo;t need bloated templates or empty promises. They need dependable
-              software that solves real problems, loads fast, and is straightforward to use.
-            </p>
+            <Reveal variant="mask" delay={0.04}>
+              <h2 className="section-title">
+                Built for Function,{' '}
+                <em className={styles.italic}>Not Just Aesthetics.</em>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.14}>
+              <p className={styles.lead}>
+                Businesses don&rsquo;t need bloated templates or empty promises. They need dependable
+                software that solves real problems, loads fast, and is straightforward to use.
+              </p>
+            </Reveal>
           </div>
 
           <div className={styles.grid}>
