@@ -31,16 +31,32 @@ export default function Navbar() {
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mobileOpen])
 
   const handleNavClick = (e, href) => {
     e.preventDefault()
     const target = document.querySelector(href)
-    if (target) {
+    const wasOpen = mobileOpen
+    setMobileOpen(false)
+    if (!target) return
+    // Let the mobile menu finish closing first — starting the smooth scroll in the
+    // same frame as the exit animation makes the browser cancel it.
+    if (wasOpen) {
+      setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 300)
+    } else {
       target.scrollIntoView({ behavior: 'smooth' })
     }
-    setMobileOpen(false)
   }
 
   return (
@@ -62,6 +78,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className={`${styles.navLink} ${activeSection === link.href.slice(1) ? styles.active : ''}`}
+              aria-current={activeSection === link.href.slice(1) ? 'page' : undefined}
               onClick={(e) => handleNavClick(e, link.href)}
             >
               {link.label}
